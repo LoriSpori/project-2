@@ -37,7 +37,7 @@ export default function SignUpView({ setView }: Props) {
   }
 
   return (
-    <div>
+    <div className='cardForm'>
       <h1>Sign Up</h1>
       {error && <p className="error">{error}</p>}
       {message && <p style={{ color: 'var(--accent)' }}>{message}</p>}

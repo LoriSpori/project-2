@@ -19,9 +19,14 @@ export type View = 'home' | 'list' | 'signin' | 'signup';
 //   description: string;
 // }
 
-export interface Product {
+export interface Animal {
   id: number;
   created_at: string;
   user_id: string;
   // TODO: add your 5+ fields here
+  name: string;
+  personality: string;
+  species: string;
+  age: number;
+  enclosure: number;
 }

@@ -20,13 +20,13 @@ export default function NavBar({ view, setView, user }: Props) {
   return (
     <nav className="nav">
       {/* TODO: Replace with your app name. */}
-      <span className="brand">My App</span>
+      <span className="brand">Create Your Zoo</span>
 
       <button className={cls('home')} onClick={() => setView('home')}>
         Home
       </button>
       <button className={cls('list')} onClick={() => setView('list')}>
-        Products
+        Animals
       </button>
 
       <span className="spacer" />

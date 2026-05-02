@@ -25,7 +25,7 @@ export default function SignInView({ setView }: Props) {
   }
 
   return (
-    <div>
+    <div className = 'cardForm'>
       <h1>Sign In</h1>
       {error && <p className="error">{error}</p>}
 

@@ -1,19 +1,25 @@
 import { useState } from 'react';
-import type { Product } from '../types';
+import type { Animal } from '../types';
 
 interface Props {
-  product: Product | null;
-  onSave: (data: Partial<Product>) => void;
+  animal: Animal | null;
+  onSave: (data: Partial<Animal>) => void;
   onCancel: () => void;
 }
 
-export default function ProductForm({ product, onSave, onCancel }: Props) {
+export default function AnimalForm({ animal, onSave, onCancel }: Props) {
   // TODO: Add one useState per field in your Product type. When editing, seed
   // each state value from `product` so the form is pre-populated.
   //
   // Example:
   // const [title, setTitle] = useState(product?.title ?? '');
   // const [rating, setRating] = useState(product?.rating ?? 0);
+
+  const [name, setName] = useState(animal?.name ?? '');
+  const [personality, setPersonality] = useState(animal?.personality ?? '');
+  const [species, setSpecies] = useState(animal?.species ?? '');
+  const [age, setAge] = useState(animal?.age ?? 0);
+  const [enclosure, setEnclosure] = useState(animal?.enclosure ?? 1);
 
   const [error, setError] = useState<string | null>(null);
 
@@ -29,12 +35,22 @@ export default function ProductForm({ product, onSave, onCancel }: Props) {
     // }
     // onSave({ title, rating, ... });
 
-    onSave({});
+    if (!name.trim()) {
+       setError('Name is required');
+       return;
+     }
+
+    if (!species.trim()) {
+       setError('Species is required');
+       return;
+     }
+
+     onSave({ name, personality, species, age, enclosure});
   }
 
   return (
-    <div>
-      <h2>{product ? 'Edit Item' : 'Add New Item'}</h2>
+    <div className='cardForm'>
+      <h2>{animal ? 'Edit Animal' : 'Add New Animal'}</h2>
       {error && <p className="error">{error}</p>}
 
       <form onSubmit={handleSubmit} style={{ maxWidth: 520 }}>
@@ -60,11 +76,50 @@ export default function ProductForm({ product, onSave, onCancel }: Props) {
                 onChange={(e) => setRating(Number(e.target.value))}
               />
             </label>
-        */}
+        */
+            <label>
+              Name
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+              Personality
+              <input
+                type="text"
+                value={personality}
+                onChange={(e) => setPersonality(e.target.value)}
+                required
+              />
+              Species
+              <input
+                type="text"
+                value={species}
+                onChange={(e) => setSpecies(e.target.value)}
+                required
+              />
+              Age
+              <input
+                type="number"
+                min={0}
+                value={age}
+                onChange={(e) => setAge(Number(e.target.value))}
+              />
+              Enclosure
+              <input
+                type="number"
+                min={1}
+                max={5}
+                value={enclosure}
+                onChange={(e) => setEnclosure(Number(e.target.value))}
+              />
+            </label>
+        }
 
         <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
           <button className="primary" type="submit">
-            {product ? 'Save Changes' : 'Add Item'}
+            {animal ? 'Save Changes' : 'Add Animal'}
           </button>
           <button type="button" onClick={onCancel}>
             Cancel
